@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The negative part of the adjacency matrix of a connected graph can be reducible"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  The adjacency matrix A of a connected graph can be written in exactly one way as A = B - C with positive semidefinite
+  matrices B and C such that BC = 0. Elphick and Linz asked whether B and C are always irreducible. This repository has a
+  note that proves that B is always irreducible and that C need not be. The examples are made from the points and lines of
+  generalized quadrangles. The smallest of them has 160 vertices. Every example has at least 14 vertices. Two programs
+  check the example, the formula for C and the inequalities. Not peer reviewed. The programs are under the MIT License.
+  The note and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - graph theory
+  - adjacency matrix
+  - spectral decomposition
+  - irreducible matrix
+  - generalized quadrangle

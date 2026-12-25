@@ -1,0 +1,242 @@
+% The negative part of the adjacency matrix of a connected graph can be reducible. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The negative part of the adjacency matrix of a connected graph can be reducible}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.4in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The negative part of an adjacency matrix]{The negative part of the adjacency matrix of a connected graph can be reducible}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C50, 51E12, 15B48}
+\keywords{adjacency matrix, spectral decomposition, irreducible matrix, square energy, generalized quadrangle}
+
+\begin{document}
+
+\begin{abstract}
+The adjacency matrix $A$ of a connected graph can be written in exactly one way as $A=B-C$ with positive semidefinite matrices $B$ and $C$
+such that $BC=0$. Elphick and Linz asked whether $B$ and $C$ are always irreducible. We show that $B$ is always irreducible and that $C$
+need not be. In our examples the vertices are the points and the lines of a generalized quadrangle of order $(s,t)$ with $s,t\ge2$ and
+$(s-2)(t-2)\ge3$, and all entries of $C$ between points and lines are $0$. The smallest of these graphs has $160$ vertices, and there are
+infinitely many. The matrix $C$ can also have more than two blocks. Every connected graph with reducible $C$ has at least $14$ vertices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a finite simple graph with $n\ge2$ vertices, and let $A$ be its adjacency matrix, with the eigenvalues $\mu_1\ge\dots\ge\mu_n$ and orthonormal
+eigenvectors $v_1,\dots,v_n$. Let
+\[
+  B=\sum_{\mu_i>0}\mu_iv_iv_i^T,\qquad C=\sum_{\mu_i<0}(-\mu_i)v_iv_i^T .
+\]
+Then $A=B-C$, both matrices are positive semidefinite, and $BC=0$. We call $B$ the \emph{positive part} and $C$ the \emph{negative part} of $A$. The three
+properties determine $B$ and $C$: if $BC=0$, then also $CB=0$, so $B$ and $C$ have a common orthonormal basis of eigenvectors, and for each of these vectors at most
+one of the two eigenvalues is not $0$.
+
+A symmetric matrix is \emph{reducible} if its index set is the union of two disjoint nonempty sets $X$ and $Y$ such that all entries with one index in $X$
+and the other one in $Y$ are $0$. Otherwise it is \emph{irreducible}. So $A$ is irreducible if and only if $G$ is connected. Elphick and Linz asked \cite[Question 5]{EL}: \emph{Does the irreducibility of
+$A$ imply that $B$ and $C$ are both irreducible?} They had in mind the conjecture of Elphick, Farber, Goldberg and Wocjan \cite{EFGW} that the traces of $B^2$ and
+of $C^2$ are at least $n-1$ for every connected graph, and hoped that a positive answer would help to prove it. Meanwhile Liu, Tang and Zhang
+\cite{LTZ} have proved this conjecture in another way. A public list of computer experiments \cite[no.~94]{V} reports that $B$ and $C$ are irreducible for all connected graphs with at most $10$
+vertices.
+
+\begin{theorem}\label{thm:positive}
+If $G$ is connected, then $B$ is irreducible.
+\end{theorem}
+
+\begin{theorem}\label{thm:negative}
+There is a connected graph with $160$ vertices for which $C$ is reducible. There are infinitely many connected graphs with this property, among them one with $2q^2(q+1)$ vertices for every
+power $q\ge4$ of $2$, and one with $2(q+1)(q^2+1)$ vertices for every prime power $q\ge4$. Moreover, for every $m\ge2$ there is a connected graph whose vertex set is the union of $m$ disjoint sets
+such that $C$ has only zeros between different sets and no zeros inside of the sets.
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+Let $G$ be connected, and let the vertex set be the union of two disjoint nonempty sets, called the two parts, such that all entries of $C$ between them are $0$. If a vertex has $d$ neighbors
+in its own part and $k\ge1$ neighbors in the other part, then $k\ge2$, $d\ge5$ and $\sqrt d\ge2k/(k-1)$. The graph $G$ has at least $14$ vertices.
+\end{theorem}
+
+So the answer to the question is yes for $B$ and no for $C$. For graphs with weights on the edges, which are also mentioned in \cite{EL}, there is a much smaller example. If
+\[
+  A=\begin{pmatrix}0&1&w&w\\1&0&w&w\\ w&w&0&1\\ w&w&1&0\end{pmatrix},\qquad 0<w\le\tfrac12,
+\]
+then $C$ consists of two blocks $\frac12\bigl(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\bigr)$ on the diagonal, because $(A+C)C=0$, and $A+C$ has the eigenvalues $1+2w$, $1-2w$, $0$, $0$. Without weights the entries between the two parts
+are $1$ or $0$. By Theorem~\ref{thm:small} this needs large degrees.
+
+For sets $X$, $Y$ of vertices let $M_{XY}$ be the part of a matrix $M$ with the rows in $X$ and the columns in $Y$, and let $z_X$ be the part of a vector $z$ with the coordinates in $X$.
+
+\section{The positive part}
+
+\begin{proof}[Proof of Theorem~\ref{thm:positive}]
+Suppose that the vertex set is the union of two disjoint nonempty sets $X$ and $Y$ with $B_{XY}=0$. Then $C_{XY}=-A_{XY}$, and $BC=0$ gives
+\[
+  0=B_{XX}C_{XY}+B_{XY}C_{YY}=-B_{XX}A_{XY}.
+\]
+Since $G$ is connected, $A$ has an eigenvector $z$ for the largest eigenvalue $\mu_1>0$ with only positive coordinates. We have $Bz=\mu_1z$, and because of $B_{XY}=0$ this gives $B_{XX}z_X=\mu_1z_X$. Hence
+\[
+  0=z_X^TB_{XX}A_{XY}=\mu_1z_X^TA_{XY}.
+\]
+The coordinates of $z_X$ are positive and the entries of $A_{XY}$ are not negative. So $A_{XY}=0$, and $G$ is not connected, a contradiction.
+\end{proof}
+
+The same proof works for every irreducible symmetric matrix $A\ne0$ with nonnegative entries.
+
+\section{The negative part}
+
+Let $s,t\ge2$. A \emph{generalized quadrangle} of order $(s,t)$ consists of points and lines such that every line has $s+1$ points, every point is on $t+1$ lines, two different points are on
+at most one common line, and for every line $\ell$ and every point $p$ that is not on $\ell$ there is exactly one point on $\ell$ that is collinear with $p$. Here two points are
+\emph{collinear} if they are different and on a common line. We refer to \cite{PT}. A line $\ell$ has $s+1$ points, each of them is collinear with $st$ points outside $\ell$, and so there are $(s+1)(st+1)$
+points. If we count the pairs of a point and a line that contains it, we see that there are $(t+1)(st+1)$ lines.
+
+Let $G$ be the graph whose vertices are all points and all lines, where two points are adjacent if they are collinear, two different lines are adjacent if they have a common point, and a point and a line are adjacent
+if the point is on the line. Then $G$ has $(s+t+2)(st+1)$ vertices, and every vertex has $(s+1)(t+1)$ neighbors.
+
+\begin{proposition}\label{prop:quadrangle}
+If $(s-2)(t-2)\ge3$, then $G$ is connected, and $C$ has the entry $0$ for every point and every line. For two points, and for two lines, it has the entry
+\[
+  \frac{t+1}{(s+t)(s+1)}\cdot\begin{cases}s^2&\text{if they are equal,}\\-s&\text{if they are adjacent,}\\1&\text{otherwise,}\end{cases}
+  \qquad\qquad
+  \frac{s+1}{(s+t)(t+1)}\cdot\begin{cases}t^2&\text{if they are equal,}\\-t&\text{if they are adjacent,}\\1&\text{otherwise.}\end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+If a point $p$ is not on a line $\ell$, then $p$ is adjacent to a point of $\ell$. So $G$ is connected. Let $N$ be the matrix with a row for each point and a column for each line that has the entry $1$ if the point is on the
+line, and $0$ otherwise. Two points are on at most one common line, and two lines have at most one common point. Hence
+\begin{equation}\label{eq:A}
+  A=\begin{pmatrix}NN^T-(t+1)I&N\\ N^T&N^TN-(s+1)I\end{pmatrix}.
+\end{equation}
+Let $J$ be a matrix with all entries $1$, and $\mathbf 1$ a vector with all entries $1$. We have
+\begin{equation}\label{eq:NNN}
+  NN^TN=(s+t)N+J .
+\end{equation}
+For the entry of $NN^TN$ for a point $p$ and a line $\ell$ is the sum over all points $p'$ on $\ell$ of the number of lines that contain $p$ and $p'$. If $p$ is not on $\ell$, this sum is $1$. If $p$ is on $\ell$, then $p'=p$
+contributes $t+1$, and each of the other $s$ points contributes $1$.
+
+By \eqref{eq:NNN} we have $(N^TN)^2y=(s+t)N^TNy$ for every vector $y$ with $\mathbf 1^Ty=0$. Moreover $N^TN\mathbf 1=(s+1)(t+1)\mathbf 1$. So on the vectors that are orthogonal to $\mathbf 1$ the matrix $N^TN$ has only the
+eigenvalues $s+t$ and $0$. The same is true for $NN^T$, by the transposed equation. Let $U$ be the eigenspace of $NN^T$ for the eigenvalue $s+t$. We write $(x,y)$ for a vector with the part $x$ on the points and $y$ on the lines. The space of all such vectors is
+the orthogonal sum of the following spaces, and by \eqref{eq:A} the matrix $A$ maps each of them into itself.
+\begin{itemize}
+\item The space of all $(x,0)$ with $N^Tx=0$. Here $A(x,0)=-(t+1)(x,0)$.
+\item The space of all $(0,y)$ with $Ny=0$. Here $A(0,y)=-(s+1)(0,y)$.
+\item The plane spanned by $(\mathbf 1,0)$ and $(0,\mathbf 1)$. In the basis of the two normalized vectors $A$ has the matrix
+$\bigl(\begin{smallmatrix}s(t+1)&r\\ r&t(s+1)\end{smallmatrix}\bigr)$ with $r^2=(s+1)(t+1)$. Its eigenvalues are $(s+1)(t+1)$ and $st-1$, and both are positive.
+\item For each vector $u$ of an orthonormal basis of $U$, the plane spanned by $(u,0)$ and $(0,v)$ with $v=N^Tu/r$ and $r=\sqrt{s+t}$. The vectors $v$ form an orthonormal basis of the eigenspace of $N^TN$ for $s+t$, and $Nv=ru$. In the basis $(u,0)$, $(0,v)$ the matrix $A$ acts as
+\begin{equation}\label{eq:plane}
+  \begin{pmatrix}s-1&r\\ r&t-1\end{pmatrix}
+\end{equation}
+with the trace $s+t-2>0$ and the determinant $(s-1)(t-1)-(s+t)=(s-2)(t-2)-3\ge0$. So both eigenvalues are at least $0$.
+\end{itemize}
+Therefore the negative eigenvalues of $A$ are $-(t+1)$ and $-(s+1)$, and all their eigenvectors are in the sum of the first two spaces. This means that $C=(t+1)\Pi+(s+1)\Pi'$, where $\Pi$ and $\Pi'$ are the orthogonal projections onto the first and the second space.
+So $C$ has only zeros between points and lines. On the points, $\Pi$ is
+\[
+  I-\frac1{s+t}NN^T+\frac1{(s+t)(s+1)}J,
+\]
+because this matrix fixes all $x$ with $N^Tx=0$ and maps the vectors in $U$ and also $\mathbf 1$ to $0$; for $\mathbf 1$ use $J\mathbf 1=(s+1)(st+1)\mathbf 1$ and $(s+t)-(s+1)(t+1)+(st+1)=0$. Its entries are those of the proposition, divided by $t+1$. For lines
+one exchanges $s$ and $t$.
+\end{proof}
+
+If $s,t\ge2$ and $(s-2)(t-2)<3$, then the matrix \eqref{eq:plane} has a negative eigenvalue, and both coordinates of its eigenvectors are different from $0$. In this case the part of $C$ between points and lines is not $0$.
+
+\section{Examples}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative}]
+We only need generalized quadrangles with $(s-2)(t-2)\ge3$.
+
+(a) Let $q\ge4$ be a power of $2$, and let $F$ be the field with $q$ elements. Any three of the $q+2$ vectors $(1,x,x^2)$ with $x\in F$, $(0,1,0)$ and $(0,0,1)$ are linearly independent. For three vectors of
+the first kind the determinant is a Vandermonde determinant. For $(1,x,x^2)$ and $(1,y,y^2)$ it is $x^2-y^2=(x-y)^2$ together with $(0,1,0)$, and $y-x$ together with $(0,0,1)$. For one vector of the first kind and the other two it is $1$. Let $O$ be the set of the $q+2$ one-dimensional spaces
+that these vectors span. The points of the quadrangle are the $q^3$ elements of $F^3$, and its lines are all lines of $F^3$ with a direction in $O$. Every line has $q$ points and every point is on $q+2$ lines. So $s=q-1$ and $t=q+1$.
+
+Let $p$ be a point that is not on the line $\ell$, and let $d\in O$ be the direction of $\ell$. We consider the plane that contains $p$ and $\ell$. Its directions form a two-dimensional space $E$ that contains $d$. Each of the $q+1$ two-dimensional spaces that contain $d$ contains at
+most one of the other $q+1$ elements of $O$, and each of these elements is in one such space. So $E$ contains exactly one $d'\in O$ with $d'\ne d$. A line of the quadrangle through $p$ that meets $\ell$ lies in the plane and does not have the direction $d$. So it is the line with the direction $d'$ through $p$, and
+this line does meet $\ell$ in exactly one point. Hence exactly one point on $\ell$ is collinear with $p$. Finally $(s-2)(t-2)=(q-3)(q-1)\ge3$ and $(s+t+2)(st+1)=2q^2(q+1)$. This quadrangle was found by Ahrens and Szekeres \cite{AS} and by Hall, see \cite[Section 3.1]{PT}.
+
+(b) For every prime power $q$ the points of the projective space $PG(3,q)$ and the totally isotropic lines of a symplectic form are a generalized quadrangle of order $(q,q)$ \cite[Section 3.1]{PT}. For $q\ge4$ we have $(q-2)^2\ge3$, and $G$ has $2(q+1)(q^2+1)$ vertices.
+
+(c) Let $m\ge2$, and let $q\ge2m$ be a prime power. We take $m-1$ copies of the points and one copy of the lines of a quadrangle of order $(q,q)$. Points in different copies are not adjacent. All other adjacencies are as before, so every copy of the points forms the graph $G$ together with the lines. The proof of
+Proposition~\ref{prop:quadrangle} changes only a little. The first space occurs for every copy of the points, again with the eigenvalue $-(q+1)$. The two kinds of planes become spaces of dimension $m$, which are spanned by one vector for every copy of the points and one vector for the lines. On these spaces the matrix of
+$A$ has the number $a$ on the diagonal, the number $r$ in all other places of the last row and of the last column, and $0$ elsewhere. Here $a=q(q+1)$ and $r=q+1$, or $a=q-1$ and $r=\sqrt{2q}$. The eigenvalues $a$ and $a\pm r\sqrt{m-1}$ are at least $0$, because $q^2\ge m-1$ and $(q-1)^2\ge2q(m-1)$. So $C$ has the
+entries of Proposition~\ref{prop:quadrangle} for two points of the same copy and for two lines, and all other entries are $0$. The graph is connected.
+\end{proof}
+
+For $q=4$ in (a) we have $s=3$ and $t=5$, so there are $64$ points and $96$ lines. Every vertex of $G$ has $24$ neighbors, and $384$ of the $1920$ edges join a point and a line. The spaces in the proof of Proposition~\ref{prop:quadrangle} have the
+dimensions $18$, $50$, $2$ and $45\cdot2$, and the matrix \eqref{eq:plane} has the eigenvalues $6$ and $0$. So the eigenvalues of $A$ are $24$, $14$, $6$ ($45$ times), $0$ ($45$ times), $-4$ ($50$ times) and $-6$ ($18$ times). The entries of $C$ are
+$\frac{27}{16}$, $-\frac9{16}$ and $\frac3{16}$ for two points that are equal, adjacent or not adjacent, and $\frac{25}{12}$, $-\frac5{12}$ and $\frac1{12}$ for two lines. The condition $(s-2)(t-2)\ge3$ with $s\le t$ means $s=3$ and $t\ge5$, or $s\ge4$. So
+Proposition~\ref{prop:quadrangle} gives no graph with fewer than $160$ vertices.
+
+\section{Small graphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Let $X$ and $Y$ be the two parts, so $C_{XY}=0$ and $B_{XY}=A_{XY}$. The blocks of $BC=0$ give $B_{YX}C_{XX}=0$, $B_{XX}C_{XX}=0$ and $B_{YY}C_{YY}=0$. Let $y\in Y$ have $k\ge1$ neighbors in $X$ and $d$ neighbors in $Y$. Let $S$ be the set of the $k$ neighbors in $X$, and let $x$ be the
+vector on $X$ with the coordinate $1$ on $S$ and $0$ elsewhere. It is the column of $B_{XY}$ for $y$. So $C_{XX}x=0$, and
+\begin{equation}\label{eq:edges}
+  x^TB_{XX}x=x^TA_{XX}x=2e\le k(k-1),
+\end{equation}
+where $e$ is the number of edges between vertices of $S$. The entry of $B$ for $y$ and $y$ is equal to that of $C$, because $A$ has only zeros on the diagonal. We call it $b$. Since $B_{YY}C_{YY}=C_{YY}B_{YY}=0$, we have $(B_{YY}+C_{YY})^2=(B_{YY}-C_{YY})^2=A_{YY}^2$. The entry of
+$A_{YY}^2$ for $y$ and $y$ is $d$, and it is the sum of the squares of the entries in one row of $B_{YY}+C_{YY}$. One of these entries is $2b$. So $(2b)^2\le d$.
+
+Since $B$ is positive semidefinite, the Cauchy-Schwarz inequality for $B$ and the two vectors $(x,0)$ and $(0,e_y)$, where $e_y$ is the unit vector for $y$, says
+\begin{equation}\label{eq:cs}
+  k^2=(x^TB_{XY}e_y)^2\le(x^TB_{XX}x)\,b\le k(k-1)\,\frac{\sqrt d}2 .
+\end{equation}
+So $k\ge2$ and $\sqrt d\ge2k/(k-1)>2$. This gives $d\ge5$. The same holds for the vertices in $X$.
+
+If $d=5$, then $k\ge10$, because $\sqrt5\ge2k/(k-1)$ means $k\ge5+2\sqrt5$. Since $G$ is connected, there is an edge between a vertex in $X$ and a vertex in $Y$. If both have at least $6$ neighbors in their own part, then $X$ and $Y$ have at least $7$ vertices each. Otherwise one of them has
+$5$ neighbors in its own part and at least $10$ in the other part. Then one part has at least $6$ and the other at least $10$ vertices.
+\end{proof}
+
+If $C_{XY}=0$, then $C_{XX}$ and $C_{YY}$ are the negative parts of $A_{XX}$ and $A_{YY}$. So $C$ does not change if one removes all edges between $X$ and $Y$. In particular the sum of the absolute values of the eigenvalues, which is twice the trace of $C$, stays
+the same.
+
+We do not know the smallest number of vertices of a connected graph with reducible $C$. It is between $14$ and $160$.
+
+\section{Programs}
+
+Two programs in Python accompany this note. They need no packages, share no code and run in less than a minute. The program \file{verify.py} knows only the definitions. It makes the graph with $160$ vertices, finds its eigenvalues, and computes $B$ and $C$ with fractions. The program \file{second\_check.py} tests
+the axioms and equation \eqref{eq:NNN} for seven quadrangles, the formula for $C$ for the orders $(3,5)$ and $(4,4)$ and for the graph in (c) with $m=3$ and $q=7$, and the inequalities \eqref{eq:edges} and \eqref{eq:cs}. The proofs do not depend on the programs.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{AS}
+R. W. Ahrens and G. Szekeres, On a combinatorial generalization of 27 lines associated with a cubic surface, \emph{J. Austral. Math. Soc.} \textbf{10} (1969), 485-492.
+\href{https://doi.org/10.1017/S144678870000776X}{doi:10.1017/S144678870000776X}.
+
+\bibitem{EFGW}
+C. Elphick, M. Farber, F. Goldberg, and P. Wocjan, Conjectured bounds for the sum of squares of positive eigenvalues of a graph, \emph{Discrete Math.} \textbf{339} (2016), 2215-2223.
+\href{https://doi.org/10.1016/j.disc.2016.01.021}{doi:10.1016/j.disc.2016.01.021}.
+
+\bibitem{EL}
+C. Elphick and W. Linz, Symmetry and asymmetry between positive and negative square energies of graphs, \emph{Electron. J. Linear Algebra} \textbf{40} (2024), 418-432. We use the numbers of the preprint, version 3, 24 April 2024,
+\href{https://arxiv.org/abs/2311.11530v3}{arXiv:2311.11530v3}.
+
+\bibitem{LTZ}
+Y. Liu, Q. Tang, and S. Zhang, The positive and negative square-energy conjecture, preprint, July 2026,
+\href{https://arxiv.org/abs/2607.18031}{arXiv:2607.18031}.
+
+\bibitem{PT}
+S. E. Payne and J. A. Thas, \emph{Finite Generalized Quadrangles}, second edition, EMS Series of Lectures in Mathematics, European Mathematical Society, Z\"urich, 2009.
+\href{https://doi.org/10.4171/066}{doi:10.4171/066}.
+
+\bibitem{V}
+vmoney12, \emph{math-conjecture-hunts}, GitHub repository, file \file{TALLY-spectral.md}, no.~94, 26 November 2026,
+\url{https://github.com/vmoney12/math-conjecture-hunts}.
+
+\end{thebibliography}
+
+\end{document}
