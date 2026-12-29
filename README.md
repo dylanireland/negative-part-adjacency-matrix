@@ -56,8 +56,8 @@ joined to p. The proof works for all generalized quadrangles that are not too sm
 They need Python 3.8 or later and no other packages, and they take about one second and about ten seconds. The last line has
 to be CONFIRMED. The first program knows only the definitions of B and C and of the graph with 160 vertices. It finds the
 eigenvalues and computes B and C with fractions. The second program shares no code with the first one. It makes seven
-quadrangles, tests the formula for C, and tests the inequalities behind the number 14. Both programs run on GitHub after every
-change. That B is irreducible for every connected graph, and that there are infinitely many examples, rests on the proofs.
+quadrangles, tests the formula for C, and tests the inequalities behind the number 14.
+That B is irreducible for every connected graph, and that there are infinitely many examples, rests on the proofs.
 
 ## Where the question comes from
 
