@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10746](https://hexagonmath.org/2612.10746).
 
 A graph can be written as a table A with one row and one column for every vertex. An entry is 1 if the two vertices are
 joined by an edge, and 0 if they are not. There is exactly one way to write A = B - C with two symmetric tables B and C that
